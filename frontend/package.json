@@ -1,0 +1,30 @@
+{
+  "name": "gcp-finops-audit-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Synthetic reference demo dashboard for the GCP Cloud Cost Audit & FinOps Analyzer",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "recharts": "3.11.3",
+    "react-is": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.33",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "typescript": "5.6.3",
+    "vite": "5.4.21"
+  }
+}

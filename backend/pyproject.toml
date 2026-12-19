@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gcp-finops-audit"
+version = "1.0.0"
+description = "Synthetic reference demo: GCP cloud cost audit & FinOps analyzer (FastAPI + CLI)."
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "uvicorn[standard]>=0.30,<1.0",
+  "pydantic>=2.7,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0,<9.0",
+  "httpx>=0.27,<1.0",
+]
+
+[project.scripts]
+gcp-finops-audit = "gcp_finops_audit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["gcp_finops_audit*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+  # newer Starlette nudges TestClient users toward httpx2; harmless for this demo
+  "ignore:Using `httpx` with `starlette.testclient`",
+]
